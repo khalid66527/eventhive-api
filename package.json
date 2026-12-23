@@ -1,0 +1,39 @@
+{
+  "name": "eventhive-api",
+  "version": "1.0.0",
+  "description": "Modular EventHive REST API built with Express 5, TypeScript, and PostgreSQL",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:migrate": "tsx -e \"import { bootstrapSchema, closeDatabase } from './src/config/db'; bootstrapSchema().then(() => { console.log('Database schema migrated successfully.'); return closeDatabase(); }).catch((err) => { console.error(err); process.exit(1); });\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "express",
+    "typescript",
+    "postgresql",
+    "rest-api",
+    "event-booking"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
